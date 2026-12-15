@@ -11,6 +11,8 @@ public class sistemaMercado {
         double valorDesconto = 0;
         int quantidadeProduto;
         double pesoProduto = 0;
+        boolean escolhaParcelar = true;
+        double valorPagarParcelado = 0;
 
         //Produtos Unitário
         double arroz = 11.90;
@@ -44,7 +46,7 @@ public class sistemaMercado {
         System.out.println("6 - Arroz (R$ 11.90) ");
         System.out.println("0 - Sair ");
         System.out.println("9 - Produto a Peso. ");
-        System.out.println("");
+        System.out.println();
         System.out.print("Opção: ");
         int escolhaOpcao = leitor.nextInt();
 
@@ -65,6 +67,7 @@ public class sistemaMercado {
                 System.out.print("Digite o Produto: ");
                 String digiteProduto = leitor.next();
 
+                //Escolha do produto a kilo. Utilzando 'Strings'.
                 switch (digiteProduto){
 
                     case "Limão":
@@ -115,7 +118,7 @@ public class sistemaMercado {
                     System.out.print("Quantidade: ");
                     quantidadeProduto = leitor.nextInt();
                     valorTotal = valorTotal + (frango * quantidadeProduto);
-                    System.out.println("Valor Total: " + valorTotal);
+                    System.out.printf("Valor Total: %.2fR$%n", valorTotal);
                     break;
 
                 case 2:
@@ -124,7 +127,7 @@ public class sistemaMercado {
                     System.out.print("Quantidade: ");
                     quantidadeProduto = leitor.nextInt();
                     valorTotal = valorTotal + (arroz * quantidadeProduto);
-                    System.out.println("Valor Total: " + valorTotal);
+                    System.out.printf("Valor Total: %.2fR$%n", valorTotal);
                     break;
 
                 case 3:
@@ -133,7 +136,7 @@ public class sistemaMercado {
                     System.out.print("Quantidade: ");
                     quantidadeProduto = leitor.nextInt();
                     valorTotal = valorTotal + (biscoito * quantidadeProduto);
-                    System.out.println("Valor Total: " + valorTotal);
+                    System.out.printf("Valor Total: %.2fR$%n", valorTotal);
                     break;
 
                 case 4:
@@ -142,7 +145,7 @@ public class sistemaMercado {
                     System.out.print("Quantidade: ");
                     quantidadeProduto = leitor.nextInt();
                     valorTotal = valorTotal + (batataPalha * quantidadeProduto);
-                    System.out.println("Valor Total: " + valorTotal);
+                    System.out.printf("Valor Total: %.2fR$%n", valorTotal);
                     break;
 
                 case 5:
@@ -151,7 +154,7 @@ public class sistemaMercado {
                     System.out.print("Quantidade: ");
                     quantidadeProduto = leitor.nextInt();
                     valorTotal = valorTotal + (ovo * quantidadeProduto);
-                    System.out.println("Valor Total: " + valorTotal);
+                    System.out.printf("Valor Total: %.2fR$%n", valorTotal);
                     break;
 
                 case 6:
@@ -160,18 +163,144 @@ public class sistemaMercado {
                     System.out.print("Quantidade: ");
                     quantidadeProduto = leitor.nextInt();
                     valorTotal = valorTotal + (arroz * quantidadeProduto);
-                    System.out.println("Valor Total: " + valorTotal);
+                    System.out.printf("Valor Total: %.2fR$%n", valorTotal);
                     break;
 
             }
             valorPagar = valorTotal;
-            System.out.println("");
+            System.out.println();
             System.out.print("Opção: ");
             escolhaOpcao = leitor.nextInt();
         }
 
+        //Sistema de Pagamento
         System.out.println();
-        System.out.println("Sistema Finalizado!");
+        System.out.println("========================================");
+        System.out.println("              Pagamento");
+        System.out.println();
+        System.out.println("Opções: " + System.lineSeparator()
+                + "1 - PIX" + System.lineSeparator()
+                + "2 - Debito" + System.lineSeparator()
+                + "3 - Crédito");
+        System.out.println("========================================");
+
+        System.out.println();
+
+        System.out.print("Possui SUPERMARKET PLUS: (true ou false) ");
+        boolean planoPlus = leitor.nextBoolean();
+        System.out.print("Escolha o método: ");
+        int escolhaMetodoPagamento = leitor.nextInt();
+
+
+        switch (escolhaMetodoPagamento){
+
+            case 1:
+                if (planoPlus){
+                    valorDesconto = valorPagar * 0.05;
+                    valorPagarDesconto = valorPagar - valorDesconto;
+                    System.out.printf("Valor do desconto: %.2fR$%n", valorDesconto);
+                    System.out.printf("Valor a pagar: %.2fR$%n", valorPagarDesconto);
+                }else {
+                    valorPagar = valorTotal;
+                    System.out.printf("Valor a pagar: %.2fR$%n", valorPagar);
+                }
+                break;
+
+            case 2:
+                if (planoPlus){
+                    valorDesconto = valorPagar * 0.05;
+                    valorPagarDesconto = valorPagar - valorDesconto;
+                    System.out.printf("Valor do desconto: %.2fR$%n", valorDesconto);
+                    System.out.printf("Valor a pagar: %.2fR$%n", valorPagarDesconto);
+                }else {
+                    valorPagar = valorTotal;
+                    System.out.printf("Valor a pagar: %.2fR$%n", valorPagar);
+                }
+                System.out.println();
+
+                System.out.println("Debito Selecionado... ");
+                System.out.println("Carregando...");
+
+                System.out.println();
+
+                System.out.println("Insira o cartão... ");
+                System.out.println("Carregando...");
+                System.out.print("Digite a senha: ");
+                int senhaCartao = leitor.nextInt();
+
+                while(senhaCartao != 1234){
+                    System.out.println("Senha incorreta");
+                    System.out.print("Digite novamente: ");
+                    senhaCartao = leitor.nextInt();
+                }
+
+                System.out.println();
+                System.out.println("Processando");
+                System.out.println("Pagamento Realizado!");
+                break;
+
+            case 3:
+                if (planoPlus){
+                    valorDesconto = valorPagar * 0.05;
+                    valorPagarDesconto = valorPagar - valorDesconto;
+                    System.out.printf("Valor do desconto: %.2fR$%n", valorDesconto);
+                    System.out.printf("Valor a pagar: %.2fR$%n", valorPagarDesconto);
+                }else {
+                    valorPagar = valorTotal;
+                    System.out.printf("Valor a pagar: %.2fR$%n", valorPagar);
+                }
+                System.out.println();
+
+                System.out.println("Crédito Selecionado... ");
+                System.out.println("Carregando...");
+
+                System.out.println();
+
+                if (valorPagar >= 150 || valorPagarDesconto >= 150) {
+                    System.out.print("Deseja parcelar: (true ou false) ");
+                    escolhaParcelar = leitor.nextBoolean();
+                }
+
+                if(escolhaParcelar){
+                    System.out.println("2x Vezes" + System.lineSeparator()
+                            + "3x Vezes" + System.lineSeparator()
+                            + "4x Vezes");
+                    System.out.print("Escolha: ");
+                    int numeroParcelas = leitor.nextInt();
+
+                    switch (numeroParcelas){
+                        case 2:
+                            System.out.println("2x Vezes selecionado");
+                            if (planoPlus){
+                                valorPagarParcelado = valorPagarDesconto / 2;
+                                System.out.printf("Valor parcelado: %.2fR$%n", valorPagarParcelado);
+                            }else {
+                                valorPagarParcelado = valorPagar / 2;
+                                System.out.printf("Valor parcelado: %.2fR$%n", valorPagarParcelado);
+                            }
+                    }
+
+                }
+
+                System.out.println();
+
+                System.out.println("Insira o cartão... ");
+                System.out.println("Carregando...");
+                System.out.print("Digite a senha: ");
+                senhaCartao = leitor.nextInt();
+
+                while(senhaCartao != 1234) {
+                    System.out.println("Senha incorreta");
+                    System.out.print("Digite novamente: ");
+                    senhaCartao = leitor.nextInt();
+                }
+
+                System.out.println();
+                System.out.println("Processando");
+                System.out.println("Pagamento Realizado!");
+                break;
+        }
+
 
 
 
